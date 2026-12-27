@@ -23,6 +23,7 @@ import kotlin.math.abs
 class FengTab(
     private val ui: Ui,
     private val monthProvider: () -> YearMonth,
+    private val backup: BackupUi,
     private val askPerms: (Array<String>, () -> Unit) -> Unit,
     private val onApplyElement: (String) -> Unit,
     private val onOwnerChanged: () -> Unit = {},
@@ -185,6 +186,7 @@ class FengTab(
         val panelTerms = ui.col().also { buildTerms(it) }
         val panelEvents = ui.col().also {
             buildEvents(it)
+            backup.buildCard(it)
             buildReminder(it)
         }
         val panelPrayer = ui.col().also { buildPrayer(it) }
@@ -197,6 +199,10 @@ class FengTab(
         rootWrap.addView(scroll, ui.params(ui.MATCH, 0, weight = 1f))
 
         selectSub(0, animate = false)
+    }
+
+    fun openEvents() {
+        selectSub(3, animate = false)
     }
 
     fun openOwnerProfile() {
@@ -1079,6 +1085,7 @@ class FengTab(
     }
 
     private fun renderEvents() {
+        backup.refreshStatus()
         evList.removeAllViews()
         val now = LocalDate.now()
         val list = Events.load(ctx)

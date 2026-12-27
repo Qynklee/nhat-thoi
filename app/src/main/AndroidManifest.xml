@@ -115,5 +115,13 @@
             android:authorities="${applicationId}.update_provider"
             android:exported="false"
             android:grantUriPermissions="true" />
+        <provider
+            android:name="com.example.vnwidget.BackupFileProvider"
+            android:authorities="${applicationId}.backup_provider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <receiver
+            android:name="com.example.vnwidget.BackupShareReceiver"
+            android:exported="false" />
     </application>
 </manifest>

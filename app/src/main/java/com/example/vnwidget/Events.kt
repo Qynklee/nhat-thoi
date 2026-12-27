@@ -44,13 +44,16 @@ object Events {
         c.getSharedPreferences("vnwidget", Context.MODE_PRIVATE)
 
     fun load(c: Context): List<Ev> {
-        val out = ArrayList<Ev>()
         val raw = prefs(c).getString("events", "[]") ?: "[]"
-        val arr = try {
-            JSONArray(raw)
+        return try {
+            fromJson(JSONArray(raw))
         } catch (_: Throwable) {
-            return out
+            emptyList()
         }
+    }
+
+    fun fromJson(arr: JSONArray): List<Ev> {
+        val out = ArrayList<Ev>()
         for (i in 0 until arr.length()) {
             try {
                 val o = arr.getJSONObject(i)
@@ -70,6 +73,10 @@ object Events {
     }
 
     fun save(c: Context, list: List<Ev>) {
+        prefs(c).edit().putString("events", toJson(list).toString()).apply()
+    }
+
+    fun toJson(list: List<Ev>): JSONArray {
         val arr = JSONArray()
         for (ev in list) {
             val o = JSONObject()
@@ -80,7 +87,7 @@ object Events {
             o.put("lunar", ev.lunar)
             arr.put(o)
         }
-        prefs(c).edit().putString("events", arr.toString()).apply()
+        return arr
     }
 
     fun next(ev: Ev, today: LocalDate): LocalDate? {

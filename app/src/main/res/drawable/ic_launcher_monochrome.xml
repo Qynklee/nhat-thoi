@@ -5,51 +5,25 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Upper solar hour ticks -->
-    <path
-        android:pathData="M54,34.5 L54,30.5"
-        android:strokeWidth="2.8"
-        android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M41.5,38.5 L39.5,35.2"
-        android:strokeWidth="2.4"
-        android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M66.5,38.5 L68.5,35.2"
-        android:strokeWidth="2.4"
-        android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
-
-    <!-- Rising sun arc -->
+    <!-- Wall -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M39.5,58 A14.5,14.5 0 0,1 68.5,58 Z"
-        android:strokeWidth="3.0"
-        android:strokeColor="#FF000000" />
+        android:pathData="M38.5,51 V73 A3.5,3.5 0 0,0 42,76.5 H66 A3.5,3.5 0 0,0 69.5,73 V51"
+        android:strokeWidth="3"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round" />
 
-    <!-- Sundial gnomon pointer -->
+    <!-- Crescent moon -->
     <path
         android:fillColor="#FF000000"
-        android:pathData="M54,58 L63.2,39.5 L57.8,58 Z" />
+        android:pathData="M57.5,54.3 A8,8 0 1,0 61.2,65 A6.4,6.4 0 1,1 57.5,54.3 Z" />
 
-    <!-- Horizon line -->
+    <!-- Roof -->
     <path
-        android:pathData="M28.5,58 L79.5,58"
-        android:strokeWidth="3.0"
+        android:fillColor="#00000000"
+        android:pathData="M29,50 L54,29.5 L79,50"
+        android:strokeWidth="4.5"
         android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
-
-    <!-- Reflection lines below horizon -->
-    <path
-        android:pathData="M42.5,64.5 L65.5,64.5"
-        android:strokeWidth="2.6"
-        android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M47.5,70.5 L60.5,70.5"
-        android:strokeWidth="2.4"
-        android:strokeColor="#FF000000"
-        android:strokeLineCap="round" />
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

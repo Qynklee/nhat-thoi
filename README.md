@@ -1,9 +1,11 @@
 <div align="center">
 <br />
-<img src="docs/assets/logo.png" alt="Logo Nhật Thời" width="128" />
+<img src="docs/assets/logo.svg" alt="Logo Lịch Nhà Mình" width="128" />
 </div>
 
-<h1 align="center">Nhật Thời</h1>
+<h1 align="center">Lịch Nhà Mình</h1>
+
+<p align="center">Bản chỉnh sửa từ ứng dụng <a href="https://github.com/cuongnm71/nhat-thoi"><strong>Nhật Thời</strong></a> của <a href="https://github.com/cuongnm71">cuongnm71</a>, không phải bản chính thức của tác giả gốc.</p>
 
 <br />
 
@@ -17,27 +19,27 @@
     <img alt="Open-Meteo" src="https://img.shields.io/badge/Open--Meteo-38BDF8?logo=icloud&logoColor=white&style=for-the-badge" />
   </a>
   <br />
-  <a href="https://github.com/cuongnm71/nhat-thoi/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/cuongnm71/nhat-thoi?style=for-the-badge" alt="License Apache-2.0" />
+  <a href="https://github.com/Qynklee/nhat-thoi/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/Qynklee/nhat-thoi?style=for-the-badge" alt="License Apache-2.0" />
   </a>
-  <img src="https://img.shields.io/github/languages/code-size/cuongnm71/nhat-thoi?style=for-the-badge" alt="Dung lượng mã nguồn" />
+  <img src="https://img.shields.io/github/languages/code-size/Qynklee/nhat-thoi?style=for-the-badge" alt="Dung lượng mã nguồn" />
   <br /><br />
-  <a href="https://github.com/cuongnm71/nhat-thoi/releases">
-    <img src="https://img.shields.io/github/v/release/cuongnm71/nhat-thoi?color=4F46E5&include_prereleases&logo=github&style=for-the-badge" alt="Tải phiên bản mới nhất trên GitHub" />
+  <a href="https://github.com/Qynklee/nhat-thoi/releases">
+    <img src="https://img.shields.io/github/v/release/Qynklee/nhat-thoi?color=4F46E5&include_prereleases&logo=github&style=for-the-badge" alt="Tải phiên bản mới nhất trên GitHub" />
   </a>
 </div>
 
-<h4 align="center">Nhật Thời là ứng dụng Lịch Vạn Niên, phong thủy, thời tiết (AQI) và Widget màn hình chính Liquid Glass mã nguồn mở dành cho Android — viết bằng Kotlin thuần, không phụ thuộc thư viện bên thứ ba, nhẹ và tối ưu hiệu năng.</h4>
+<h4 align="center">Lịch Nhà Mình là ứng dụng Lịch Vạn Niên, phong thủy, thời tiết (AQI) và Widget màn hình chính Liquid Glass mã nguồn mở dành cho Android — viết bằng Kotlin thuần, không phụ thuộc thư viện bên thứ ba, nhẹ và tối ưu hiệu năng.</h4>
 
 <div align="center">
 
 # ⬇️ Tải xuống
 
-<a href="https://github.com/cuongnm71/nhat-thoi/releases/latest">
+<a href="https://github.com/Qynklee/nhat-thoi/releases/latest">
 <img src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png"
 alt="Tải về từ GitHub" align="center" height="80" /></a>
 
-<p>Tải trực tiếp tệp <code>.apk</code> mới nhất tại trang <a href="https://github.com/cuongnm71/nhat-thoi/releases"><strong>GitHub Releases</strong></a>.<br />
+<p>Tải trực tiếp tệp <code>.apk</code> mới nhất tại trang <a href="https://github.com/Qynklee/nhat-thoi/releases"><strong>GitHub Releases</strong></a>.<br />
 Ứng dụng hỗ trợ tự động kiểm tra và cập nhật phiên bản mới trực tiếp từ GitHub Releases ngay bên trong app.</p>
 
 </div>
@@ -76,6 +78,10 @@ alt="Tải về từ GitHub" align="center" height="80" /></a>
   - Hỗ trợ 3 kích thước linh hoạt: `2x1`, `4x1`, `4x2` (đồng hồ, ngày dương/âm, thời tiết, AQI, dải lịch tuần)
   - Phong cách **Liquid Glass** trong suốt mặc định với khung xem trước trực tiếp và nút **+ Thêm widget** ghim nhanh ra màn hình chính
   - Tùy biến sâu màu sắc (bao gồm màu và độ đậm nền dải tuần), độ trong suốt, viền phản quang, độ bo góc, cỡ chữ, hiệu ứng thời tiết động, chu kỳ làm mới và chọn ứng dụng mở nhanh khi chạm từng vùng trên widget
+- 💾 **Sao lưu & Khôi phục** *(mới so với bản gốc)*
+  - Xuất sự kiện, cài đặt nhắc nhở, hồ sơ gia chủ và giao diện widget ra một tệp `.lnmbak` có mật khẩu (`AES-256-GCM`, khóa tạo bằng `PBKDF2`)
+  - Gửi tệp qua bảng chia sẻ của Android (Drive, Telegram, email…) hoặc lưu thẳng vào máy; không cần đăng nhập
+  - Nhập lại tệp sau khi cài lại app, chọn **Gộp** hoặc **Thay thế** dữ liệu đang có
 - 🔁 **Tự động kiểm tra cập nhật**
   - Kiểm tra bản phát hành mới từ GitHub Releases chạy nền khi mở app, tải APK kèm thanh tiến trình và mở trình cài đặt hệ thống khi người dùng đồng ý
 
@@ -89,7 +95,7 @@ alt="Tải về từ GitHub" align="center" height="80" /></a>
 
 - <details><summary>🛡️ Quyền riêng tư & Quyền ứng dụng</summary>
 
-  - Không thu thập hay gửi dữ liệu cá nhân về máy chủ riêng; toàn bộ sự kiện, hồ sơ tuổi và cài đặt widget lưu cục bộ trên thiết bị
+  - Không thu thập hay gửi dữ liệu cá nhân về máy chủ riêng; toàn bộ sự kiện, hồ sơ tuổi và cài đặt widget lưu cục bộ trên thiết bị, chỉ rời máy khi bạn tự xuất tệp sao lưu (đã mã hóa, không gồm vị trí)
   - Danh sách quyền sử dụng đều phục vụ trực tiếp cho tính năng:
     - `INTERNET`: Tải dữ liệu thời tiết, AQI (Open-Meteo) và kiểm tra bản cập nhật từ GitHub Releases
     - `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`: Tự động cập nhật vị trí dự báo thời tiết (tùy chọn)
@@ -104,7 +110,7 @@ alt="Tải về từ GitHub" align="center" height="80" /></a>
   - Clone mã nguồn và build bản Debug:
 
   ```bash
-  git clone https://github.com/cuongnm71/nhat-thoi.git
+  git clone https://github.com/Qynklee/nhat-thoi.git
   cd nhat-thoi
 
   # Linux / macOS
@@ -119,7 +125,18 @@ alt="Tải về từ GitHub" align="center" height="80" /></a>
   ```bash
   ./gradlew :app:installDebug
   ```
+
+  - Ký bản Release bằng khóa riêng: đặt khóa **ngoài** repo rồi thêm vào `local.properties` dòng `signing.properties=<đường dẫn>`. Tệp đó gồm `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Nếu thiếu, bản Release được ký bằng khóa debug và không cài đè lên bản đã phát hành được.
 </details>
+
+# 🔀 Khác gì so với bản gốc
+
+Dựa trên Nhật Thời `v1.2.5`. Các thay đổi chính:
+
+- Thêm sao lưu & khôi phục bằng tệp có mật khẩu
+- Đổi tên, biểu tượng và `applicationId` (`vn.lichnhaminh.app`) nên cài song song được với bản gốc
+- Kiểm tra bản cập nhật từ GitHub Releases của repo này
+- Ký bản Release bằng khóa riêng
 
 # 📜 Giấy phép
 
@@ -127,7 +144,7 @@ alt="Tải về từ GitHub" align="center" height="80" /></a>
 * Giấy phép này không cấp quyền sử dụng nhãn hiệu, tên gọi hoặc biểu trưng (logo) của tác giả hay các cộng tác viên.
 * Nghiêm cấm hành vi mạo danh nguồn gốc ứng dụng; mọi phiên bản chỉnh sửa cần được đánh dấu rõ ràng sự khác biệt so với bản gốc.
 
-Nếu bạn tạo bản nhánh (fork) và phát hành bản chỉnh sửa của riêng mình, vui lòng:
+Mã nguồn gốc thuộc về tác giả [Nhật Thời](https://github.com/cuongnm71/nhat-thoi) và các cộng tác viên. Tác giả gốc yêu cầu, nếu bạn tạo bản nhánh (fork) và phát hành bản chỉnh sửa của riêng mình, vui lòng:
 
 - Tôn trọng đầy đủ các điều khoản của [Apache License 2.0](/LICENSE)
 - Tránh gây nhầm lẫn với ứng dụng **Nhật Thời**:

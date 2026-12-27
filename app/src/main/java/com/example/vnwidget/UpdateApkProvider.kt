@@ -16,7 +16,7 @@ class UpdateApkProvider : ContentProvider() {
     companion object {
         private const val UPDATE_DIR = "updates"
         private const val UPDATE_FILE = "update.apk"
-        private const val DISPLAY_NAME = "NhatThoi-update.apk"
+        private const val DISPLAY_NAME = "LichNhaMinh-update.apk"
         private const val MIME_APK = "application/vnd.android.package-archive"
 
         fun apkFile(context: Context): File {

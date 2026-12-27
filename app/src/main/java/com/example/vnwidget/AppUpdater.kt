@@ -29,11 +29,11 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 
 object AppUpdater {
-    private const val REPO_OWNER = "cuongnm71"
+    private const val REPO_OWNER = "Qynklee"
     private const val REPO_NAME = "nhat-thoi"
     private const val LATEST_RELEASE_API =
         "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/releases/latest"
-    private const val USER_AGENT = "NhatThoi-Android"
+    private const val USER_AGENT = "LichNhaMinh-Android"
     private const val MAX_REDIRECTS = 5
     private const val CHECK_INTERVAL_MS = 6L * 60L * 60L * 1000L
     private const val PREF_LAST_CHECK = "last_update_check_ts"

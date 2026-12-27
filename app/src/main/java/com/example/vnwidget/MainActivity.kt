@@ -27,6 +27,8 @@ class MainActivity : Activity() {
         const val EXTRA_TAB = "open_tab"
         const val TAB_HOME = 0
         const val TAB_WEATHER = 1
+        private const val TAB_FENG = 3
+        private const val EXTRA_SHOW_EVENTS = "show_events"
     }
 
     private class NavItem(
@@ -52,6 +54,18 @@ class MainActivity : Activity() {
     private var permCallback: (() -> Unit)? = null
     private var backCallback: OnBackInvokedCallback? = null
     private var backCallbackRegistered: Boolean = false
+    private val backupUi: BackupUi by lazy {
+        BackupUi(
+            this,
+            ui,
+            askPerms = { perms, then -> askPermissions(perms, then) },
+            onImported = {
+                // Every tab caches settings in its views, so rebuild them all from the restored data
+                intent = Intent(this, MainActivity::class.java).putExtra(EXTRA_SHOW_EVENTS, true)
+                recreate()
+            }
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -160,6 +174,11 @@ class MainActivity : Activity() {
         val initialTab = intent?.getIntExtra(EXTRA_TAB, TAB_HOME)
             ?.takeIf { it in tabViews.indices } ?: TAB_HOME
         select(initialTab, animate = false)
+        if (intent?.getBooleanExtra(EXTRA_SHOW_EVENTS, false) == true) {
+            intent.removeExtra(EXTRA_SHOW_EVENTS)
+            select(TAB_FENG, animate = false)
+            feng?.openEvents()
+        }
         // Defer non-critical background startup work until after initial frame settles
         val startup = Runnable {
             startupBgTask = null
@@ -225,6 +244,7 @@ class MainActivity : Activity() {
                 val tab = FengTab(
                     ui,
                     monthProvider = { home?.ym ?: YearMonth.now() },
+                    backup = backupUi,
                     askPerms = { perms, then -> askPermissions(perms, then) },
                     onApplyElement = { hanh ->
                         ensureTab(4)
@@ -398,7 +418,7 @@ class MainActivity : Activity() {
         when (idx) {
             0 -> {
                 glassHeader.setSubBar(null)
-                glassHeader.setHeader("Nh\u1EADt Th\u1EDDi")
+                glassHeader.setHeader(getString(R.string.app_name))
                 glassHeader.setAction("H\u00F4m nay") {
                     home?.goToday()
                 }
@@ -442,6 +462,7 @@ class MainActivity : Activity() {
         super.onResume()
         AppUpdater.onResume(this, ui)
         tools?.refreshBatteryCard()
+        if (feng != null) backupUi.refreshStatus()
         val appCtx = applicationContext
         resumeSyncTask?.let { mainHandler.removeCallbacks(it) }
         val sync = Runnable {
@@ -498,6 +519,13 @@ class MainActivity : Activity() {
         resumeSyncTask?.let { mainHandler.removeCallbacks(it) }
         resumeSyncTask = null
         super.onDestroy()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        backupUi.onActivityResult(requestCode, resultCode, data)
     }
 
     fun askPermissions(perms: Array<String>, then: () -> Unit) {
